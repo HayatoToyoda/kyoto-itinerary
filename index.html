@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kyoto Day Trip — Travel Itinerary</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f7f4ef;
+      color: #2a2a2a;
+      line-height: 1.5;
+    }
+
+    /* ── Hero ─────────────────────────────── */
+    .hero {
+      background: linear-gradient(150deg, #1a1a2e 0%, #16213e 55%, #0f3460 100%);
+      color: #fff;
+      padding: 64px 24px 52px;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #e8c77a;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: normal;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    .hero .subtitle {
+      font-size: 1rem;
+      opacity: 0.65;
+      letter-spacing: 0.12em;
+      margin-bottom: 22px;
+    }
+    .hero .date {
+      display: inline-block;
+      font-size: 1rem;
+      color: #e8c77a;
+      border: 1px solid rgba(232,199,122,0.4);
+      padding: 4px 16px;
+      border-radius: 20px;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── Timeline wrapper ─────────────────── */
+    .timeline {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 48px 20px 60px;
+    }
+
+    /* ── Stop row ─────────────────────────── */
+    .stop {
+      display: flex;
+      gap: 22px;
+      margin-bottom: 0;
+    }
+
+    .time-col {
+      min-width: 62px;
+      text-align: right;
+      padding-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .time-badge {
+      display: inline-block;
+      background: #1a1a2e;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: bold;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 0.05em;
+      padding: 3px 7px;
+      border-radius: 4px;
+    }
+
+    .stop-body {
+      flex: 1;
+      border-left: 2px solid #d8d0c5;
+      padding-left: 22px;
+      padding-bottom: 28px;
+      position: relative;
+    }
+
+    .stop-body::before {
+      content: '';
+      position: absolute;
+      left: -7px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #1a1a2e;
+      border: 2px solid #f7f4ef;
+    }
+
+    /* ── Move block ───────────────────────── */
+    .move {
+      display: flex;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .move-spacer { min-width: 62px; flex-shrink: 0; }
+
+    .move-body {
+      flex: 1;
+      border-left: 2px dashed #c9c0b5;
+      padding: 8px 0 8px 22px;
+      color: #888;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── Stop tag ─────────────────────────── */
+    .stop-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: bold;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: #e8c77a;
+      color: #1a1a2e;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 7px;
+    }
+
+    .simple-stop .stop-tag {
+      background: #e2ddd6;
+      color: #555;
+    }
+
+    /* ── Stop text ────────────────────────── */
+    .stop-name {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #1a1a2e;
+      margin-bottom: 3px;
+    }
+
+    .stop-name-en {
+      font-size: 0.85rem;
+      color: #777;
+      margin-bottom: 8px;
+    }
+
+    .stop-note {
+      font-size: 0.88rem;
+      color: #555;
+      line-height: 1.65;
+      margin-top: 10px;
+    }
+
+    /* ── Alert ────────────────────────────── */
+    .alert {
+      background: #fffbec;
+      border-left: 3px solid #e8c77a;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      color: #5a4a10;
+      margin-top: 10px;
+      border-radius: 0 5px 5px 0;
+    }
+
+    /* ── Image card ───────────────────────── */
+    .card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.12);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent 0%, rgba(10,10,30,0.82) 100%);
+      padding: 30px 16px 14px;
+      color: #fff;
+    }
+
+    .card-overlay .stop-tag {
+      background: rgba(232,199,122,0.92);
+    }
+
+    .card-overlay .stop-name {
+      color: #fff;
+      font-size: 1.1rem;
+    }
+
+    .card-overlay .stop-name-en {
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 0;
+    }
+
+    /* ── Train block ──────────────────────── */
+    .train-block {
+      background: #eef2ff;
+      border: 1px solid #c4cef5;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-top: 2px;
+    }
+
+    .train-block .stop-name { font-size: 1rem; }
+
+    /* ── Area header ──────────────────────── */
+    .area-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 0 18px;
+      color: #aaa;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    .area-header::before,
+    .area-header::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #ddd;
+    }
+
+    /* ── Section separator ────────────────── */
+    .section-sep {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 0;
+      color: #bbb;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+    }
+
+    .section-sep::before,
+    .section-sep::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #ddd;
+    }
+
+    /* ── Footer ───────────────────────────── */
+    footer {
+      background: #1a1a2e;
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── Responsive ───────────────────────── */
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 2rem; }
+      .time-col { min-width: 50px; }
+      .stop-body { padding-left: 16px; }
+      .move-body { padding-left: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Hero ──────────────────────────────── -->
+<div class="hero">
+  <p class="hero-eyebrow">Kyoto Day Trip</p>
+  <h1>Travel Itinerary</h1>
+  <p class="subtitle">Matcha &nbsp;·&nbsp; French Lunch &nbsp;·&nbsp; Uji &nbsp;·&nbsp; Nintendo</p>
+  <span class="date">April 2026</span>
+</div>
+
+<!-- ── Timeline ───────────────────────────── -->
+<div class="timeline">
+
+  <!-- 11:00 Meet up -->
+  <div class="stop simple-stop">
+    <div class="time-col"><span class="time-badge">11:00</span></div>
+    <div class="stop-body">
+      <span class="stop-tag">Meet Up</span>
+      <h2 class="stop-name">Four Points Flex by Sheraton Kyoto Oike</h2>
+    </div>
+  </div>
+
+  <!-- Walk 10 min -->
+  <div class="move">
+    <div class="move-spacer"></div>
+    <div class="move-body">🚶 Walk 10 min &nbsp;—&nbsp; Hotel → Ippodo Tea (approx. 700 m)</div>
+  </div>
+
+  <!-- 11:15 Ippodo Tea -->
+  <div class="stop">
+    <div class="time-col"><span class="time-badge">11:15</span></div>
+    <div class="stop-body">
+      <div class="card">
+        <img src="./images/ippodo.jpg" alt="Ippodo Tea — matcha and tea room">
+        <div class="card-overlay">
+          <span class="stop-tag">Matcha</span>
+          <h2 class="stop-name">Ippodo Tea / 一保堂茶舗</h2>
+          <p class="stop-name-en">Kyoto Main Store &nbsp;·&nbsp; until ~12:00</p>
+        </div>
+      </div>
+      <p class="stop-note">One of Kyoto's most respected tea merchants, founded in 1717. Enjoy a sit-down matcha in their adjoining tea room, Ippodo Tea Co. Kaikado Café.</p>
+    </div>
+  </div>
+
+  <!-- Walk 5 min -->
+  <div class="move">
+    <div class="move-spacer"></div>
+    <div class="move-body">🚶 Walk 5 min &nbsp;—&nbsp; Ippodo → Le Bouchon (Sanjo area)</div>
+  </div>
+
+  <!-- 12:00 Le Bouchon -->
+  <div class="stop">
+    <div class="time-col"><span class="time-badge">12:00</span></div>
+    <div class="stop-body">
+      <div class="card">
+        <img src="./images/bouchon.jpg" alt="Le Bouchon — French bistro cuisine">
+        <div class="card-overlay">
+          <span class="stop-tag">Lunch</span>
+          <h2 class="stop-name">Le Bouchon</h2>
+          <p class="stop-name-en">French Bistro, Sanjo &nbsp;·&nbsp; until ~13:30</p>
+        </div>
+      </div>
+      <p class="stop-note">A Kyoto institution since 1981 — warm Lyonnaise bistro cooking steps from the Kamo River. Classic steak frites, escargot, and an excellent wine list.</p>
+    </div>
+  </div>
+
+  <!-- Walk 15 min -->
+  <div class="move">
+    <div class="move-spacer"></div>
+    <div class="move-body">🚶 Walk 15 min &nbsp;—&nbsp; Le Bouchon → Gion-Shijo Station</div>
+  </div>
+
+  <!-- 13:40 Train -->
+  <div class="stop simple-stop">
+    <div class="time-col"><span class="time-badge">13:40</span></div>
+    <div class="stop-body">
+      <span class="stop-tag">Train</span>
+      <div class="train-block">
+        <p class="stop-name">Keihan Main Line (Express)</p>
+        <p class="stop-name-en">Gion-Shijo → Chushojima, transfer → Uji Line → Uji Station &nbsp;·&nbsp; approx. 35 min</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14:20 Arrive Uji -->
+  <div class="stop simple-stop">
+    <div class="time-col"><span class="time-badge">14:20</span></div>
+    <div class="stop-body">
+      <span class="stop-tag">Arrive</span>
+      <h2 class="stop-name">Uji Station</h2>
+    </div>
+  </div>
+
+  <!-- Walk 5 min -->
+  <div class="move">
+    <div class="move-spacer"></div>
+    <div class="move-body">🚶 Walk 5 min &nbsp;—&nbsp; Uji Station → Byodo-in (along Uji River)</div>
+  </div>
+
+  <!-- Section separator -->
+  <div class="section-sep">— Heading to Uji —</div>
+
+  <!-- Area header -->
+  <div class="area-header">Uji Area</div>
+
+  <!-- 14:30 Byodo-in -->
+  <div class="stop">
+    <div class="time-col"><span class="time-badge">14:30</span></div>
+    <div class="stop-body">
+      <div class="card">
+        <img src="./images/byodoin.jpg" alt="Byodo-in Temple — Phoenix Hall">
+        <div class="card-overlay">
+          <span class="stop-tag">UNESCO Site</span>
+          <h2 class="stop-name">Byodo-in Temple / 平等院</h2>
+          <p class="stop-name-en">Phoenix Hall &nbsp;·&nbsp; until ~15:30</p>
+        </div>
+      </div>
+      <p class="stop-note">Founded in 998 CE and designated a UNESCO World Heritage Site. The iconic Phoenix Hall (Hōō-dō) is depicted on the Japanese ¥10 coin and surrounded by the Aji Pond.</p>
+      <p class="alert">⚠️ Timed entry tickets for the Phoenix Hall interior are recommended — book on-site upon arrival.</p>
+    </div>
+  </div>
+
+  <!-- Walk 15 min -->
+  <div class="move">
+    <div class="move-spacer"></div>
+    <div class="move-body">🚶 Walk 15 min &nbsp;—&nbsp; Byodo-in → Nintendo Museum</div>
+  </div>
+
+  <!-- 16:30 Explore surroundings -->
+  <div class="stop simple-stop">
+    <div class="time-col"><span class="time-badge">16:30</span></div>
+    <div class="stop-body">
+      <span class="stop-tag">Explore</span>
+      <h2 class="stop-name">Nintendo Museum (surroundings)</h2>
+      <p class="stop-note">Explore the Ogura neighborhood, pick up Uji tea souvenirs, or rest in a nearby café until your reservation time.</p>
+    </div>
+  </div>
+
+  <!-- 17:30 Nintendo Museum -->
+  <div class="stop">
+    <div class="time-col"><span class="time-badge">17:30</span></div>
+    <div class="stop-body">
+      <div class="card">
+        <img src="./images/nintendo.jpg" alt="Nintendo Museum — interactive gaming exhibits">
+        <div class="card-overlay">
+          <span class="stop-tag">Museum</span>
+          <h2 class="stop-name">Nintendo Museum</h2>
+          <p class="stop-name-en">Reserved Entry ✅ &nbsp;·&nbsp; Uji, Kyoto</p>
+        </div>
+      </div>
+      <p class="stop-note">Opened October 2024 in the former Uji Ogura Plant. Interactive exhibits spanning 70+ years of Nintendo hardware and games, from Game &amp; Watch to Switch.</p>
+      <p class="alert">🎟️ Reservation confirmed. Entry at 17:30. Please arrive a few minutes early.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Kyoto Day Trip &nbsp;·&nbsp; April 2026 &nbsp;·&nbsp; Enjoy the journey
+</footer>
+
+</body>
+</html>
